@@ -120,9 +120,9 @@ const ManageAttachments = () => {
       <div className="d-flex justify-content-between align-items-center mb-4">
         <h3 className="mb-0">Manage Attachments</h3>
 
-        <div className="d-flex align-items-center gap-2">
+        <div className="d-flex flex-column flex-md-row align-items-start align-items-md-center gap-2">
           {/* Search Box */}
-          <div className="input-group" style={{ width: "250px" }}>
+          <div className="input-group" style={{ width: "100%", maxWidth: "250px" }}>
             <span className="input-group-text bg-light">
               <i className="bi bi-search"></i>
             </span>
@@ -217,8 +217,15 @@ const ManageAttachments = () => {
             handleCloseWithConfirm();
           }
         }}
+        sx={{
+          '& .MuiDrawer-paper': {
+            width: { xs: '100%', sm: 350 },
+            padding: 2.5,
+            position: 'relative',
+          },
+        }}
       >
-        <div style={{ width: 350, padding: 20, position: "relative" }}>
+        <div>
           <IconButton
             onClick={handleCloseWithConfirm}
             style={{ position: "absolute", top: 10, right: 10, color: "red" }}
